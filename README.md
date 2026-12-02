@@ -12,6 +12,23 @@
 
 M1 至 M3 訓練全部層，M4 至 M6 使用 ImageNet 權重初始化並微調全部層。各實驗在自己的目錄記錄比較條件、引用的 `run_id` 與分析。E1 引用 M3，E2 引用 M2、M5，E3 引用 M4，各組使用對應模型在共用協議下的正式結果。
 
+## 建立 Conda 環境
+
+以下步驟適用於 Windows x64 和使用 NVIDIA GPU 的組員。可使用 Anaconda、[Miniforge](https://github.com/conda-forge/miniforge#download) 或既有的 Conda。在 Anaconda Prompt、Miniforge Prompt 或已啟用 Conda 的終端機切換至專案根目錄，再執行以下指令。`.venv` 是此專案的 Conda 環境目錄，已由 `.gitignore` 排除。
+
+```text
+conda create --prefix ./.venv --override-channels -c conda-forge python=3.12 pip -y
+conda run --prefix ./.venv python -m pip install -r requirement.txt
+```
+
+`requirement.txt` 固定了 [CUDA 12.8 版 PyTorch](https://pytorch.org/get-started/previous-versions/) 與 Pillow。GPU 執行需要相容的 [NVIDIA 驅動程式](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-toolkit-release-notes/)。PyTorch 的 wheel 已包含所需的 CUDA 執行庫。
+
+以下指令只驗證 CUDA 與 Pillow。成功時會印出套件版本、GPU 名稱及 `cuda:0 6.0`。
+
+```text
+conda run --prefix ./.venv python -c "import torch; from PIL import Image; print('PyTorch', torch.__version__, 'CUDA', torch.version.cuda, 'Pillow', Image.__version__); assert torch.cuda.is_available(), 'CUDA is unavailable'; print(torch.cuda.get_device_name(0)); x = torch.tensor([1., 2.], device='cuda') * 2; assert x.sum().item() == 6; print(x.device, x.sum().item())"
+```
+
 ## 專案目錄
 
 ```text
