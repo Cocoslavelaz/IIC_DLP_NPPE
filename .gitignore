@@ -1,0 +1,19 @@
+# Original dataset and local run outputs
+/train/
+/test/
+/runs/*
+!/runs/.gitkeep
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
