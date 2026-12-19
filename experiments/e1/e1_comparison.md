@@ -1,5 +1,18 @@
 # E1 模型驗證結果比較
 
+## Heldout 正式評估
+
+四個模型使用各自依 Val accuracy 選出的 checkpoint，在同一份 6,508 張 heldout 影像上完成正式評估。
+
+| 模型 | 最佳 epoch | Heldout accuracy | Heldout macro-F1 | 誤判數 |
+| --- | ---: | ---: | ---: | ---: |
+| **M1 Custom CNN（C）** | 16 | **99.54%** | **0.9938** | 30 |
+| M2 VGG-16 | 17 | 99.17% | 0.9880 | 54 |
+| M3 ResNet-34 | 20 | 99.51% | 0.9934 | 32 |
+| MLP baseline | 20 | 78.06% | 0.7093 | 1,428 |
+
+完整評估與逐張預測的檔案位置見 [Heldout 正式評估結果](heldout_results.md)。
+
 ## 最新結果：20 個 epochs Random Search
 
 M1（架構 C）、M2 和 M3 共用固定 seed `42` 抽出的 10 組超參數，每組皆從隨機權重開始訓練 20 個 epochs，共 30 組、600 個 epochs。三者使用 RTX 3080、共用前處理及 `split_v1` 的 `train` 和 `val`。下表的 checkpoint 均依最高 Val accuracy 選取，macro-F1 取自同一輪。
@@ -31,7 +44,7 @@ Learning curves 匯出到本機 `runs/e1-learning-curves-20-epochs.png`，包含
 
 ## 先前 10 個 epochs 的結果
 
-三個已完成的模型皆從隨機權重開始訓練，使用共用 Dataset、前處理與 [split_v1](../../data/manifests/split_v1.csv) 的訓練集與驗證集。每次訓練使用 RTX 3080、seed `42`、10 個 epochs 和 AdamW，weight decay 固定為 `0.01`。`heldout` 尚未評估。
+三個已完成的模型皆從隨機權重開始訓練，使用共用 Dataset、前處理與 [split_v1](../../data/manifests/split_v1.csv) 的訓練集與驗證集。每次訓練使用 RTX 3080、seed `42`、10 個 epochs 和 AdamW，weight decay 固定為 `0.01`。這些歷史結果均為驗證集指標。
 
 | 模型 | 架構 | Batch size | 學習率 | Label smoothing | 最佳 epoch | Val accuracy | 同一輪 Val macro-F1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

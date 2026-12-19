@@ -64,4 +64,4 @@ Run ID 為 `e1-random-search-s42-20261218T092751070131Z`。各 trial 含 `config
 | M2 | `M2/trial-07/attempt-01/best.pt` | `M2/trial-07/attempt-01/learning_curves.png` |
 | M3 | `M3/trial-08/attempt-01/best.pt` | `M3/trial-08/attempt-01/learning_curves.png` |
 
-表中皆為驗證集結果，`heldout` 留待定稿後評估。
+表中皆為驗證集結果。最終 heldout 指標見 [Heldout 正式評估結果](heldout_results.md)。
