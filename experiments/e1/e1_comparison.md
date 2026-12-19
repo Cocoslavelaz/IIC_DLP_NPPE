@@ -1,5 +1,20 @@
 # E1 模型驗證結果比較
 
+## 20 個 epochs 的結果
+
+四個模型均在 RTX 3080 上從隨機權重訓練 20 個 epochs，使用共用前處理及 [split_v1](../../data/manifests/split_v1.csv) 的 `train` 和 `val`。Optimizer 為 AdamW，seed 為 `42`，weight decay 為 `0.01`。每個模型依最高 `val` accuracy 選取 checkpoint，表中的 macro-F1 取自同一輪。
+
+| 模型 | Batch size | 學習率 | Label smoothing | 最佳 epoch | Val accuracy | Val macro-F1 | Run ID |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| **M1 Custom CNN（C）** | 32 | `3e-4` | 0.1 | **17** | **98.99%** | **0.9845** | `e1-m1-s42-20261217T064652448224Z` |
+| M2 VGG-16 | 8 | `1e-4` | 0.0 | 18 | 97.53% | 0.9675 | `e1-m2-s42-20261217T071645214085Z` |
+| M3 ResNet-34 | 32 | `1e-4` | 0.0 | 20 | 97.93% | 0.9716 | `e1-m3-s42-20261217T061407784308Z` |
+| MLP baseline（`[128, 64]`，ReLU） | 32 | `1e-4` | 0.0 | 20 | 77.55% | 0.7064 | `e1-mlp-s42-20261217T070155168696Z` |
+
+Learning curves 匯出到本機 `runs/e1-learning-curves-20-epochs.png`，包含逐輪訓練 loss、驗證 loss、驗證 accuracy 和 macro-F1。驗證指標圖的圓點標示依 accuracy 選出的 checkpoint。M1 的訓練 loss 使用 label smoothing，各模型的驗證 loss 使用同一套 cross-entropy。
+
+## 先前 10 個 epochs 的結果
+
 三個已完成的模型皆從隨機權重開始訓練，使用共用 Dataset、前處理與 [split_v1](../../data/manifests/split_v1.csv) 的訓練集與驗證集。每次訓練使用 RTX 3080、seed `42`、10 個 epochs 和 AdamW，weight decay 固定為 `0.01`。`heldout` 尚未評估。
 
 | 模型 | 架構 | Batch size | 學習率 | Label smoothing | 最佳 epoch | Val accuracy | 同一輪 Val macro-F1 |
@@ -7,7 +22,6 @@
 | [M1 Custom CNN](m1_results.md) | 架構 C，5 層 `3×3` 卷積，通道 `[32, 64, 128, 256, 256]`，前三層後 MaxPool | 32 | `3e-4` | `0.1` | **10** | **98.14%** | **0.9731** |
 | [M2 VGG-16](m2_results.md) | 標準 VGG-16，輸出 38 類 | 8 | `1e-4` | `0.0` | 10 | 96.04% | 0.9477 |
 | MLP baseline（額外基準） | 隱藏層 `[128, 64]`，ReLU | 32 | `1e-4` | `0.0` | 9 | 73.92% | 0.6647 |
-| M3 ResNet-34 | 等組員完成後補上 | — | — | — | — | — | — |
 
 每列依最高 `val` accuracy 選擇 epoch。M1 經過兩輪搜尋，MLP 經過四組架構搜尋，M2 使用一次固定設定訓練。表中的分數反映各模型與其實際訓練設定的整體表現。
 
