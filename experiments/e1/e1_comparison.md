@@ -1,6 +1,22 @@
 # E1 模型驗證結果比較
 
-## 20 個 epochs 的結果
+## 最新結果：20 個 epochs Random Search
+
+M1（架構 C）、M2 和 M3 共用固定 seed `42` 抽出的 10 組超參數，每組皆從隨機權重開始訓練 20 個 epochs，共 30 組、600 個 epochs。三者使用 RTX 3080、共用前處理及 `split_v1` 的 `train` 和 `val`。下表的 checkpoint 均依最高 Val accuracy 選取，macro-F1 取自同一輪。
+
+| 模型 | 最佳 trial | Batch size | Optimizer | LR | Scheduler | Label smoothing | Weight decay | 最佳 epoch | Val accuracy | Val macro-F1 |
+| --- | --- | ---: | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M1 Custom CNN（C） | 08 | 32 | AdamW | `3e-4` | Cyclical LR | 0.1 | `0` | 16 | 99.43% | 0.9898 |
+| M2 VGG-16 | 07 | 8 | AdamW | `1e-4` | Exponential Decay | 0.1 | `1e-3` | 17 | 99.19% | 0.9892 |
+| **M3 ResNet-34** | **08** | 32 | AdamW | `3e-4` | Cyclical LR | 0.1 | `0` | **20** | **99.49%** | **0.9927** |
+
+MLP baseline 先前的 20-epoch 最佳結果為第 20 輪的 Val accuracy 77.55%、macro-F1 0.7064，使用固定學習率 `1e-4`、AdamW、batch size 32、weight decay `1e-2`、label smoothing 0.0。
+
+完整 30 組結果見 [Random Search 結果表](random_search_results.md)。下圖比較各模型最佳 trial 的 learning curves，圓點為依 accuracy 選取的 checkpoint。
+
+![E1 Random Search 最佳 trial 的 learning curves](best_learning_curves.png)
+
+## 先前固定設定的 20 個 epochs 結果
 
 四個模型均在 RTX 3080 上從隨機權重訓練 20 個 epochs，使用共用前處理及 [split_v1](../../data/manifests/split_v1.csv) 的 `train` 和 `val`。Optimizer 為 AdamW，seed 為 `42`，weight decay 為 `0.01`。每個模型依最高 `val` accuracy 選取 checkpoint，表中的 macro-F1 取自同一輪。
 
