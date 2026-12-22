@@ -4,6 +4,7 @@ import argparse
 import json
 from dataclasses import asdict
 from datetime import datetime, timezone
+from hashlib import file_digest
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -19,6 +20,8 @@ from src.dataset import PlantDiseaseDataset
 
 SEED = 42
 EPOCHS = 20
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_MANIFEST = "data/manifests/split_v1.csv"
 
 # Frozen draw from Random(42).sample over the 324 previously agreed combinations.
 # Order: batch size, optimizer, learning rate, scheduler, smoothing, weight decay.
@@ -53,15 +56,16 @@ def build_m1(num_classes):
 MODEL_FACTORIES = {"M1": build_m1, "M2": build_vgg16, "M3": build_resnet34}
 
 
-def search_plan():
+def search_plan(models=None, split_manifest=DEFAULT_MANIFEST, *, model_metadata=MODEL_METADATA):
+    models = tuple(model_metadata) if models is None else models
     return {
         "sampling_seed": SEED,
         "training_seed": SEED,
         "epochs_per_trial": EPOCHS,
-        "split_manifest": "data/manifests/split_v1.csv",
+        "split_manifest": split_manifest,
         "splits": ["train", "val"],
         "selection_metric": "val_accuracy",
-        "models": MODEL_METADATA,
+        "models": {model: model_metadata[model] for model in models},
         "trials": [
             {
                 "trial_id": f"trial-{index:02d}",
@@ -75,7 +79,7 @@ def search_plan():
             for index, (batch_size, optimizer, lr, scheduler, smoothing, weight_decay)
             in enumerate(TRIALS, start=1)
         ],
-        "total_training_runs": len(MODEL_FACTORIES) * len(TRIALS),
+        "total_training_runs": len(models) * len(TRIALS),
         "scheduler_rules": {
             "Fixed LR": {"step_interval": None},
             "Cyclical LR": {
@@ -142,7 +146,8 @@ def completed_attempt(trial_dir):
     return None
 
 
-def run_trial(run_dir, model_id, trial, train_data, val_data, args, device):
+def run_trial(run_dir, model_id, trial, train_data, val_data, args, device, *,
+              model_factory, model_metadata):
     trial_dir = run_dir / model_id / trial["trial_id"]
     completed = completed_attempt(trial_dir)
     if completed is None:
@@ -157,14 +162,14 @@ def run_trial(run_dir, model_id, trial, train_data, val_data, args, device):
             num_workers=args.num_workers, output_dir=run_dir,
         )
         metadata = {
-            **MODEL_METADATA[model_id],
+            **model_metadata,
             "model_id": model_id,
             "trial_id": trial["trial_id"],
             "torchvision_version": torchvision.__version__,
         }
         print(f"Training {model_id} / {trial['trial_id']}", flush=True)
         result = fit_classifier(
-            MODEL_FACTORIES[model_id], train_data, val_data, training_args, device, attempt,
+            model_factory, train_data, val_data, training_args, device, attempt,
             model_metadata=metadata, lr=trial["lr"], label_smoothing=trial["label_smoothing"],
             weight_decay=trial["weight_decay"], optimizer_name=trial["optimizer"],
             scheduler_name=trial["scheduler"],
@@ -184,11 +189,14 @@ def run_trial(run_dir, model_id, trial, train_data, val_data, args, device):
     }
 
 
-def run_search(args, device, run_dir):
+def run_search(args, device, run_dir, *, model_factories=MODEL_FACTORIES, model_metadata=MODEL_METADATA):
     # Check plotting dependencies before committing to a long training run.
     import matplotlib
 
-    plan = search_plan()
+    plan = search_plan(args.models, args.split_manifest, model_metadata=model_metadata)
+    if args.split_manifest != DEFAULT_MANIFEST:
+        with (PROJECT_ROOT / args.split_manifest).open("rb") as file:
+            plan["split_manifest_sha256"] = file_digest(file, "sha256").hexdigest()
     plan["runtime"] = {
         "device": str(device), "num_workers": args.num_workers,
         "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
@@ -204,13 +212,14 @@ def run_search(args, device, run_dir):
         run_dir.mkdir(parents=True)
         write_json(plan_path, plan)
 
-    train_data = PlantDiseaseDataset("train")
-    val_data = PlantDiseaseDataset("val")
+    train_data = PlantDiseaseDataset("train", split_manifest=plan["split_manifest"])
+    val_data = PlantDiseaseDataset("val", split_manifest=plan["split_manifest"])
     results = []
     best_by_model = {}
-    for model_id in MODEL_FACTORIES:
+    for model_id in plan["models"]:
         for trial in plan["trials"]:
-            result = run_trial(run_dir, model_id, trial, train_data, val_data, args, device)
+            result = run_trial(run_dir, model_id, trial, train_data, val_data, args, device,
+                               model_factory=model_factories[model_id], model_metadata=plan["models"][model_id])
             results.append(result)
             previous = best_by_model.get(model_id)
             if previous is None or result["val_accuracy"] > previous["val_accuracy"]:
@@ -231,16 +240,21 @@ def main():
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="cuda")
     parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--run-dir", type=Path, help="Output directory or existing search to resume")
+    parser.add_argument("--models", nargs="+", choices=tuple(MODEL_FACTORIES), default=list(MODEL_FACTORIES))
+    parser.add_argument("--split-manifest", type=Path, default=Path(DEFAULT_MANIFEST))
     args = parser.parse_args()
     if args.num_workers < 0:
         parser.error("num-workers must be nonnegative")
+    if len(args.models) != len(set(args.models)):
+        parser.error("models must be unique")
+    args.split_manifest = (PROJECT_ROOT / args.split_manifest).resolve().relative_to(PROJECT_ROOT).as_posix()
     if args.dry_run:
-        print(json.dumps(search_plan(), indent=2))
+        print(json.dumps(search_plan(args.models, args.split_manifest), indent=2))
         return
 
     device = resolve_device(parser, args)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    run_dir = args.run_dir or Path(__file__).resolve().parents[2] / "runs" / f"e1-random-search-s{SEED}-{timestamp}"
+    run_dir = args.run_dir or PROJECT_ROOT / "runs" / f"e1-random-search-s{SEED}-{timestamp}"
     run_dir = run_dir.resolve()
     print(f"Search output: {run_dir}", flush=True)
     winners = run_search(args, device, run_dir)

@@ -136,22 +136,24 @@ def fit_classifier(model_factory, train_data, val_data, args, device, run_dir, *
     )
 
     parameters = sum(p.numel() for p in model.parameters())
+    trainable_parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)
     write_json(run_dir / "config.json", {
         **vars(args),
         "output_dir": str(args.output_dir.resolve()),
         "device": str(device),
         "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
         "torch_version": torch.__version__,
-        "split_manifest": "data/manifests/split_v1.csv",
+        "split_manifest": train_data.split_manifest,
         "class_to_idx": train_data.class_to_idx,
         **model_metadata,
-        "initialization": "random",
+        "initialization": model_metadata.get("initialization", "random"),
         "optimizer": optimizer_name,
         "momentum": 0.9 if optimizer_name == "SGD" else None,
         "scheduler": scheduler_name,
         "scheduler_settings": scheduler_settings,
         "scheduler_step_interval": step_interval,
         "parameters": parameters,
+        "trainable_parameters": trainable_parameters,
         "lr": lr,
         "label_smoothing": label_smoothing,
         "weight_decay": weight_decay,

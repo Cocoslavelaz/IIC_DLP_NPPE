@@ -29,7 +29,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def selected_checkpoints(search_dir, mlp_dir):
+def selected_checkpoints(search_dir, mlp_dir=None):
     summary = read_json(search_dir / "summary.json")
     if summary["completed_trials"] != summary["total_trials"]:
         raise ValueError("Random search must be complete before heldout evaluation")
@@ -41,6 +41,8 @@ def selected_checkpoints(search_dir, mlp_dir):
             raise ValueError(f"Inconsistent validation selection for {model_id}")
         checkpoint = search_dir / best["checkpoint"]
         selected[model_id] = (checkpoint, best, read_json(checkpoint.parent / "config.json"))
+    if mlp_dir is None:
+        return selected
     mlp_summary = read_json(mlp_dir / "summary.json")
     best = max(mlp_summary["trials"], key=lambda row: row["val_accuracy"])
     if mlp_summary["best_trial"] != best:

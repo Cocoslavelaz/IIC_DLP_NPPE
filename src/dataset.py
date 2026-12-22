@@ -1,4 +1,4 @@
-"""Shared image dataset for the three labeled subsets in split_v1.csv."""
+"""Shared image dataset for the three labeled subsets in a split manifest."""
 
 import csv
 import json
@@ -53,7 +53,8 @@ class PlantDiseaseDataset(Dataset):
     working directory. Pass project_root when the dataset lives elsewhere.
     """
 
-    def __init__(self, split: str, project_root: str | Path | None = None):
+    def __init__(self, split: str, project_root: str | Path | None = None, *,
+                 split_manifest: str | Path = "data/manifests/split_v1.csv"):
         if split not in SPLITS:
             raise ValueError(f"Unknown split {split!r}. Choose from {SPLITS}.")
 
@@ -62,22 +63,24 @@ class PlantDiseaseDataset(Dataset):
             Path(__file__).resolve().parents[1] if project_root is None else Path(project_root).resolve()
         )
         manifests = self.project_root / "data" / "manifests"
+        manifest_path = (self.project_root / split_manifest).resolve()
+        self.split_manifest = manifest_path.relative_to(self.project_root).as_posix()
         with (manifests / "class_to_idx.json").open(encoding="utf-8") as file:
             self.class_to_idx = json.load(file)
 
         self.samples: list[tuple[Path, int]] = []
-        with (manifests / "split_v1.csv").open(encoding="utf-8", newline="") as file:
+        with manifest_path.open(encoding="utf-8", newline="") as file:
             for row in csv.DictReader(file):
                 if row["split"] != split:
                     continue
                 relative_path = Path(row["relative_path"])
                 class_idx = int(row["class_idx"])
                 if self.class_to_idx.get(relative_path.parent.name) != class_idx:
-                    raise ValueError(f"Class mapping disagrees with split_v1.csv for {relative_path}")
+                    raise ValueError(f"Class mapping disagrees with {self.split_manifest} for {relative_path}")
                 self.samples.append((self.project_root / relative_path, class_idx))
 
         if not self.samples:
-            raise ValueError(f"split_v1.csv contains no samples for {split!r}")
+            raise ValueError(f"{self.split_manifest} contains no samples for {split!r}")
 
     def __len__(self) -> int:
         return len(self.samples)

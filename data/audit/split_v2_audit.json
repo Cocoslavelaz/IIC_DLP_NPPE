@@ -1,0 +1,1259 @@
+{
+  "split_manifest": "data/manifests/split_v2.csv",
+  "manifest_sha256": "06af5db66041645ee3344254072e67945423dbcf73562ec232a372fffd94afad",
+  "source_split_names": {
+    "train": "train",
+    "val": "val",
+    "test": "heldout"
+  },
+  "original_samples": 43429,
+  "selected_samples": 43308,
+  "missing_images": 0,
+  "label_mismatches": 0,
+  "duplicate_paths": 0,
+  "source_csvs": {
+    "train": {
+      "source_file": "train.csv",
+      "sha256": "d843a163d45da0f4ab331982e84e957073985e6a6695d0b2e1ca84538ad7e1e6",
+      "rows": 30316,
+      "matched_images": 30316,
+      "overlaps_original_test": 39
+    },
+    "val": {
+      "source_file": "val.csv",
+      "sha256": "ad5cfb358142b7a823cb5cc4197de9ab2ee4f8eaa87832b9a35074bc55e79b98",
+      "rows": 6496,
+      "matched_images": 6496,
+      "overlaps_original_test": 6
+    },
+    "heldout": {
+      "source_file": "test.csv",
+      "sha256": "0669ba60772c304e26f23c74e8bb6afc31cd8cae0d3b00b7d98332f8b5377ece",
+      "rows": 6496,
+      "matched_images": 6496,
+      "overlaps_original_test": 6
+    }
+  },
+  "class_counts": {
+    "train": {
+      "Apple_Apple_scab": 352,
+      "Apple_Black_rot": 348,
+      "Apple_Cedar_apple_rust": 154,
+      "Apple_healthy": 917,
+      "Blueberry_healthy": 838,
+      "Cherry_including_sour_Powdery_mildew": 586,
+      "Cherry_including_sour_healthy": 474,
+      "Corn_maize_Cercospora_leaf_spot_Gray_leaf_spot": 287,
+      "Corn_maize_Common_rust_": 667,
+      "Corn_maize_Northern_Leaf_Blight": 550,
+      "Corn_maize_healthy": 648,
+      "Grape_Black_rot": 660,
+      "Grape_Esca_Black_Measles_": 774,
+      "Grape_Leaf_blight_Isariopsis_Leaf_Spot_": 602,
+      "Grape_healthy": 236,
+      "Orange_Haunglongbing_Citrus_greening_": 3073,
+      "Peach_Bacterial_spot": 1286,
+      "Peach_healthy": 202,
+      "Pepper,_bell_Bacterial_spot": 558,
+      "Pepper,_bell_healthy": 821,
+      "Potato_Early_blight": 559,
+      "Potato_Late_blight": 560,
+      "Potato_healthy": 85,
+      "Raspberry_healthy": 204,
+      "Soybean_healthy": 2828,
+      "Squash_Powdery_mildew": 1028,
+      "Strawberry_Leaf_scorch": 620,
+      "Strawberry_healthy": 254,
+      "Tomato_Bacterial_spot": 1191,
+      "Tomato_Early_blight": 560,
+      "Tomato_Late_blight": 1063,
+      "Tomato_Leaf_Mold": 533,
+      "Tomato_Septoria_leaf_spot": 992,
+      "Tomato_Spider_mites_Two-spotted_spider_mite": 938,
+      "Tomato_Target_Spot": 786,
+      "Tomato_Tomato_Yellow_Leaf_Curl_Virus": 2990,
+      "Tomato_Tomato_mosaic_virus": 207,
+      "Tomato_healthy": 885
+    },
+    "val": {
+      "Apple_Apple_scab": 75,
+      "Apple_Black_rot": 74,
+      "Apple_Cedar_apple_rust": 33,
+      "Apple_healthy": 196,
+      "Blueberry_healthy": 180,
+      "Cherry_including_sour_Powdery_mildew": 125,
+      "Cherry_including_sour_healthy": 102,
+      "Corn_maize_Cercospora_leaf_spot_Gray_leaf_spot": 62,
+      "Corn_maize_Common_rust_": 143,
+      "Corn_maize_Northern_Leaf_Blight": 118,
+      "Corn_maize_healthy": 139,
+      "Grape_Black_rot": 142,
+      "Grape_Esca_Black_Measles_": 166,
+      "Grape_Leaf_blight_Isariopsis_Leaf_Spot_": 129,
+      "Grape_healthy": 50,
+      "Orange_Haunglongbing_Citrus_greening_": 658,
+      "Peach_Bacterial_spot": 275,
+      "Peach_healthy": 43,
+      "Pepper,_bell_Bacterial_spot": 120,
+      "Pepper,_bell_healthy": 176,
+      "Potato_Early_blight": 120,
+      "Potato_Late_blight": 120,
+      "Potato_healthy": 18,
+      "Raspberry_healthy": 44,
+      "Soybean_healthy": 606,
+      "Squash_Powdery_mildew": 220,
+      "Strawberry_Leaf_scorch": 133,
+      "Strawberry_healthy": 55,
+      "Tomato_Bacterial_spot": 255,
+      "Tomato_Early_blight": 120,
+      "Tomato_Late_blight": 228,
+      "Tomato_Leaf_Mold": 114,
+      "Tomato_Septoria_leaf_spot": 212,
+      "Tomato_Spider_mites_Two-spotted_spider_mite": 201,
+      "Tomato_Target_Spot": 168,
+      "Tomato_Tomato_Yellow_Leaf_Curl_Virus": 641,
+      "Tomato_Tomato_mosaic_virus": 45,
+      "Tomato_healthy": 190
+    },
+    "heldout": {
+      "Apple_Apple_scab": 76,
+      "Apple_Black_rot": 74,
+      "Apple_Cedar_apple_rust": 33,
+      "Apple_healthy": 197,
+      "Blueberry_healthy": 180,
+      "Cherry_including_sour_Powdery_mildew": 125,
+      "Cherry_including_sour_healthy": 101,
+      "Corn_maize_Cercospora_leaf_spot_Gray_leaf_spot": 61,
+      "Corn_maize_Common_rust_": 143,
+      "Corn_maize_Northern_Leaf_Blight": 118,
+      "Corn_maize_healthy": 139,
+      "Grape_Black_rot": 142,
+      "Grape_Esca_Black_Measles_": 166,
+      "Grape_Leaf_blight_Isariopsis_Leaf_Spot_": 129,
+      "Grape_healthy": 50,
+      "Orange_Haunglongbing_Citrus_greening_": 658,
+      "Peach_Bacterial_spot": 275,
+      "Peach_healthy": 43,
+      "Pepper,_bell_Bacterial_spot": 119,
+      "Pepper,_bell_healthy": 176,
+      "Potato_Early_blight": 120,
+      "Potato_Late_blight": 120,
+      "Potato_healthy": 18,
+      "Raspberry_healthy": 44,
+      "Soybean_healthy": 606,
+      "Squash_Powdery_mildew": 220,
+      "Strawberry_Leaf_scorch": 133,
+      "Strawberry_healthy": 55,
+      "Tomato_Bacterial_spot": 255,
+      "Tomato_Early_blight": 120,
+      "Tomato_Late_blight": 228,
+      "Tomato_Leaf_Mold": 114,
+      "Tomato_Septoria_leaf_spot": 212,
+      "Tomato_Spider_mites_Two-spotted_spider_mite": 201,
+      "Tomato_Target_Spot": 169,
+      "Tomato_Tomato_Yellow_Leaf_Curl_Virus": 641,
+      "Tomato_Tomato_mosaic_virus": 45,
+      "Tomato_healthy": 190
+    }
+  },
+  "omitted_samples": 121,
+  "omitted_paths": [
+    "train/Apple_Apple_scab/ef0593e6-f8bc-4501-9c2a-8ee8a6ff33fc___FREC_Scab_3495.JPG",
+    "train/Apple_healthy/13298d36-4425-437d-ae8e-c7d70e200084___RS_HL_6271.JPG",
+    "train/Apple_healthy/3673d121-b5de-481c-b057-d4ee5b4959b1___RS_HL_6269.JPG",
+    "train/Apple_healthy/9b75de13-d4b0-4b3f-988c-3e9926eef957___RS_HL_6273.JPG",
+    "train/Apple_healthy/acb21cc2-8d65-4880-a7bb-dcc1eab1564b___RS_HL_6272.JPG",
+    "train/Apple_healthy/c21cf428-bfc3-4710-b5d2-69d1c0e94748___RS_HL_6268.JPG",
+    "train/Apple_healthy/fdbfa6f7-f887-442d-8df1-1f0cf839fc4d___RS_HL_6274.JPG",
+    "train/Blueberry_healthy/cb12130d-ee2b-4e47-b692-003d9b78a9b7___RS_HL_5249.JPG",
+    "train/Blueberry_healthy/db4a99f7-55a2-4cbb-8440-2b22b6b9c217___RS_HL_4884.JPG",
+    "train/Blueberry_healthy/f9199ee8-e2c7-4c8d-ac9f-e7fc7cb58d5e___RS_HL_2454.JPG",
+    "train/Cherry_including_sour_Powdery_mildew/61bd19e2-80b5-4370-a497-2d25a15a7ac7___FREC_Pwd.M_0577.JPG",
+    "train/Cherry_including_sour_Powdery_mildew/937668de-0516-4a8a-870b-9cbaaf83d0fa___FREC_Pwd.M_0437.JPG",
+    "train/Cherry_including_sour_Powdery_mildew/c0ae9762-af5a-489d-9399-96732dc40391___FREC_Pwd.M_0370.JPG",
+    "train/Cherry_including_sour_Powdery_mildew/cd6f8dee-5c38-4e3c-946d-2d79a517d76e___FREC_Pwd.M_0284.JPG",
+    "train/Cherry_including_sour_Powdery_mildew/e97b9522-a04c-4b63-9062-8b857022509d___FREC_Pwd.M_0544.JPG",
+    "train/Cherry_including_sour_healthy/33ebcc8a-b2a9-4ae0-b95a-670e01b81c01___JR_HL_9694.JPG",
+    "train/Cherry_including_sour_healthy/a0f50c57-dd13-45a8-b9d3-b8f270e496f0___JR_HL_4314.JPG",
+    "train/Cherry_including_sour_healthy/a52b26ec-29a5-4bb6-b3e4-f7599240e0d3___JR_HL_4021.JPG",
+    "train/Cherry_including_sour_healthy/c0ef1466-26c8-460c-a2b8-d72c5caf0792___JR_HL_4275.JPG",
+    "train/Cherry_including_sour_healthy/cbb4bd24-9572-4235-a9c1-e6b73118b7d5___JR_HL_4120.JPG",
+    "train/Cherry_including_sour_healthy/ee08caf8-fa0d-4a79-bb2e-5399197d01e4___JR_HL_4279.JPG",
+    "train/Corn_maize_Northern_Leaf_Blight/7a424cb3-7a0b-4ec7-9560-1f040db08639___RS_NLB_3963.JPG",
+    "train/Corn_maize_Northern_Leaf_Blight/b7ec2193-2a49-43b9-9962-7a13d472e668___RS_NLB_4044.JPG",
+    "train/Corn_maize_healthy/6aaf943e-fb16-4f8f-86c5-dc36724e25e5___R.S_HL_0607.JPG",
+    "train/Corn_maize_healthy/94ca39a0-d4df-44c6-b5cc-a38a754506e5___R.S_HL_0601_copy_3.jpg",
+    "train/Corn_maize_healthy/f73f38b8-0938-44f2-a229-6baa3114fe40___R.S_HL_0630_copy_3.jpg",
+    "train/Grape_healthy/28c615fe-bb32-4003-9178-1f130c84c0a3___Mt.N.V_HL_9129.JPG",
+    "train/Grape_healthy/f7c74956-3e0c-4669-b313-bf6e4559a91d___Mt.N.V_HL_9086.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/36cf9442-7b86-4713-b2dd-64208f68eb8e___UF.Citrus_HLB_Lab_9905.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/593c8b5b-d2b7-478a-a5d7-b2ad6796e18a___UF.Citrus_HLB_Lab_0107.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/603c3f3d-4857-4a65-b5dd-db5b6197af28___UF.Citrus_HLB_Lab_0118.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/6a11a4da-0017-4410-81e5-28706c4253f6___UF.Citrus_HLB_Lab_1761.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/6de27421-3bfe-49b7-a21f-1a50caf7a1dc___UF.Citrus_HLB_Lab_1217.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/7800f56e-be59-467d-93dc-48a9a973a5a6___UF.Citrus_HLB_Lab_1114.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/80df0fd5-bc22-4366-aaf1-6cc0a9632681___UF.Citrus_HLB_Lab_0128.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/8e69171e-28af-4be5-901e-3f697e75cc8b___UF.Citrus_HLB_Lab_0301.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/b1b3d869-f51a-4227-bab3-2d42e168935f___CREC_HLB_6496.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/cbb3a4f0-f268-450c-8f2f-9c498079065c___UF.Citrus_HLB_Lab_1462.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/dd0ae26e-4d1b-40de-b1b2-3018da0d8a00___UF.Citrus_HLB_Lab_1754.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/e0e79271-2e26-47f2-a88d-4f222fbfeabe___UF.Citrus_HLB_Lab_0117.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/e7e9fd00-e65b-4797-9d97-f806bd3035bd___UF.Citrus_HLB_Lab_1115.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/f0ade6d4-9a61-4f49-8b6f-b97bfa8d3005___CREC_HLB_3999.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/f62a5689-0b9c-4d81-8b53-b5dbf9e405e8___CREC_HLB_4273.JPG",
+    "train/Orange_Haunglongbing_Citrus_greening_/f96a5931-6fe2-49a2-a96c-a1c1b79f037e___UF.Citrus_HLB_Lab_0133.JPG",
+    "train/Peach_Bacterial_spot/e3472821-006f-404e-a554-aabd9bb92046___Rutg._Bact.S_1742.JPG",
+    "train/Pepper,_bell_healthy/253b8420-d8a7-4278-8f5c-b1a0dd709138___JR_HL_8214.JPG",
+    "train/Pepper,_bell_healthy/2d7a6a97-2425-4644-8821-2788ac9d0d18___JR_HL_8157.JPG",
+    "train/Pepper,_bell_healthy/42f083e2-272d-4f83-ad9a-573ee90e50ec___Screen_Shot_2015-05-06_at_4.01.13_PM.png",
+    "train/Pepper,_bell_healthy/4f770d4f-fd8b-4987-8a9b-e813e0c7a61b___JR_HL_8093.JPG",
+    "train/Pepper,_bell_healthy/77258bf8-fd4e-4e5f-ae6c-9efbaa6b343e___JR_HL_8115.JPG",
+    "train/Pepper,_bell_healthy/b39dd01c-b297-4d3f-ad79-c06a488a99cd___JR_HL_8268.JPG",
+    "train/Pepper,_bell_healthy/c535f12e-99d3-4270-a383-3220e97a538c___JR_HL_8055.JPG",
+    "train/Pepper,_bell_healthy/d382a1c3-8bd6-4a24-a231-a99b61404e48___JR_HL_8692.JPG",
+    "train/Pepper,_bell_healthy/f460de9c-14ab-4bac-8cb6-b25c958ae78f___JR_HL_8596.JPG",
+    "train/Potato_Early_blight/bc378ba0-533d-42db-a8b2-82decc73f4d5___RS_Early.B_9092.JPG",
+    "train/Raspberry_healthy/6f4c7d33-4f72-44e7-9354-2e8e86fcd304___Mary_HL_9191.JPG",
+    "train/Raspberry_healthy/7626213e-3f4a-4551-b7f0-3c0915e267d9___Mary_HL_9196.JPG",
+    "train/Raspberry_healthy/837ce07f-c8df-42c6-8b24-a6d93b6e60dc___Mary_HL_9332.JPG",
+    "train/Raspberry_healthy/edd8fa98-a7a1-46c4-81a1-798e5ea6670e___Mary_HL_9217.JPG",
+    "train/Soybean_healthy/041e24bf-c886-48f3-848c-2207a78d667c___RS_HL_5813.JPG",
+    "train/Soybean_healthy/1bc8190f-f190-425b-8d15-5ec58c2991fc___RS_HL_6904.JPG",
+    "train/Soybean_healthy/326965ac-9077-4a45-b40e-4824bd8fec1f___RS_HL_5697.JPG",
+    "train/Soybean_healthy/3606076b-49b0-41ac-b6f2-ca8cf6db3322___RS_HL_6703.JPG",
+    "train/Soybean_healthy/5506bce8-6c42-4abe-a597-b0c850fabbfc___RS_HL_6097.JPG",
+    "train/Soybean_healthy/5da78ced-3e3c-431e-adb9-4a2476d3a894___RS_HL_6476.JPG",
+    "train/Soybean_healthy/6f8693a0-9f00-4c8d-b57b-217dac181680___RS_HL_5860.JPG",
+    "train/Soybean_healthy/7c0c22db-80e1-4723-802b-df6c978fff30___RS_HL_5381.JPG",
+    "train/Soybean_healthy/7f02e9fa-fd03-4ff5-8f18-7c7a85f7e0ee___RS_HL_6899.JPG",
+    "train/Soybean_healthy/9050f7a9-e83a-44a3-abf7-24aee0ca737a___RS_HL_3388.JPG",
+    "train/Soybean_healthy/9945bbac-128b-4fbe-86c1-046c123b5e6d___RS_HL_6917.JPG",
+    "train/Soybean_healthy/99763ea8-2e71-403a-95c3-f3ded1292568___RS_HL_6094.JPG",
+    "train/Soybean_healthy/a5c4d5f8-a326-4e56-82c7-2247705974e0___RS_HL_7179.JPG",
+    "train/Soybean_healthy/b6b0ce43-ebe2-4ea9-b575-9ba152cd073b___RS_HL_6546.JPG",
+    "train/Soybean_healthy/c1b8e227-f434-41ea-8bd5-11eeab5b2be6___RS_HL_5692.JPG",
+    "train/Soybean_healthy/c7c45837-d586-40ca-b0d2-37f0c05831a5___RS_HL_6715.JPG",
+    "train/Soybean_healthy/cde9c3a8-740b-4dbd-ac45-2590e5cb6053___RS_HL_6688.JPG",
+    "train/Soybean_healthy/cfa54446-5b27-4d48-b62f-9417dbf8c463___RS_HL_5845.JPG",
+    "train/Soybean_healthy/d182480e-7aa5-4be2-9608-e85c5678bf32___RS_HL_5831.JPG",
+    "train/Soybean_healthy/d49c4697-8288-471d-ab62-2eb52b82863a___RS_HL_6146.JPG",
+    "train/Soybean_healthy/d6ff7689-cca4-493e-a75a-e56618ea32c1___RS_HL_7191.JPG",
+    "train/Soybean_healthy/d728ddaa-43ce-4cc2-a8e7-88cf00983321___RS_HL_6493.JPG",
+    "train/Soybean_healthy/dca141ca-bc6c-41c0-86e6-f9c9d0d2c434___RS_HL_6586.JPG",
+    "train/Soybean_healthy/dfdb9d31-68a9-4ca0-92e9-cdfe615831fd___RS_HL_5914.JPG",
+    "train/Soybean_healthy/e67b3438-c1bc-438d-aea3-10cf53b487bd___RS_HL_6273.JPG",
+    "train/Soybean_healthy/eb6da00a-4294-476a-b2da-210005874d4d___RS_HL_5804.JPG",
+    "train/Soybean_healthy/ec74467e-7815-477e-ba79-061a6ff16446___RS_HL_6451.JPG",
+    "train/Soybean_healthy/ec9b44e4-0027-4941-8a58-3cafb0b6645b___RS_HL_5686.JPG",
+    "train/Soybean_healthy/ef3839c4-51a1-4820-9ef4-8e643bc6af2e___RS_HL_5656.JPG",
+    "train/Soybean_healthy/f59f4256-2b08-42e2-b610-c3cb593d7bed___RS_HL_6099.JPG",
+    "train/Soybean_healthy/f5b46eac-a05b-4e5e-a7c8-15e552b38a44___RS_HL_6026.JPG",
+    "train/Soybean_healthy/fcc84bbd-4691-4faf-9ae3-b4166e887249___RS_HL_6313.JPG",
+    "train/Strawberry_Leaf_scorch/aed8624d-676c-453f-a0af-cfee0fac55f9___RS_L.Scorch_0869.JPG",
+    "train/Tomato_Late_blight/5de6da85-f8c4-48c4-b463-3e6bd78884cc___GHLB_PS_Leaf_24_Day_16.jpg",
+    "train/Tomato_Late_blight/bd4f09bd-ee85-4ab1-bce0-8cde3fdd7f1b___GHLB_PS_Leaf_23.7_Day_13.jpg",
+    "train/Tomato_Late_blight/c1775bad-7c02-41fb-bb7d-f8df91d60ac3___GHLB_PS_Leaf_23.5_Day_13.jpg",
+    "train/Tomato_Late_blight/d674cbf6-0cdc-407a-97ea-c3f53f2c51e4___GH_HL_Leaf_170.JPG",
+    "train/Tomato_Late_blight/d81682aa-746b-4e07-af2b-52ebb6f4c017___GHLB2_Leaf_102.JPG",
+    "train/Tomato_Late_blight/d82b634e-9a19-497b-b698-aaf100d622a1___GHLB_PS_Leaf_24_Day_13.jpg",
+    "train/Tomato_Late_blight/e20107e7-137f-400e-817f-5dc4c58e5d70___GHLB2_Leaf_8677.JPG",
+    "train/Tomato_Late_blight/e5d707cd-077c-43af-bda9-6138e516ff51___GHLB2_Leaf_8999.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/1240c7a7-a64a-4659-8849-5451c205208d___UF.GRC_YLCV_Lab_01888.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/7230cf47-a160-4f3e-b9c7-c00d0b283c33___UF.GRC_YLCV_Lab_02956.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/896c8923-bea5-464a-ab03-db1b9427cac4___UF.GRC_YLCV_Lab_02075.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/90703f86-170c-4ef4-8fc1-8a165b2eb15e___UF.GRC_YLCV_Lab_01948.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/a65c03a7-d1ef-4e78-931d-881d37383224___UF.GRC_YLCV_Lab_01641.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/d65b18d5-1584-4022-bd18-79c1b181056e___UF.GRC_YLCV_Lab_02098.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/daa12c06-0ef9-4749-83b7-729c840d35a7___UF.GRC_YLCV_Lab_02800.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/def16316-85f6-44e8-98fc-e48820caf2d9___UF.GRC_YLCV_Lab_02471.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/e5fd4586-d720-4e69-892c-9e5e68beee6b___UF.GRC_YLCV_Lab_01727.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/eb78022e-bc77-473a-96a1-d1d9dd014e3b___UF.GRC_YLCV_Lab_01661.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/f591877b-3f56-491c-b522-8a192a92e78e___UF.GRC_YLCV_Lab_02503.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/f5a4c551-4500-49c5-904d-6ed08dd43cc0___UF.GRC_YLCV_Lab_03140.JPG",
+    "train/Tomato_Tomato_Yellow_Leaf_Curl_Virus/fcdfc17c-1a1b-48df-8612-740f3a50fcbd___UF.GRC_YLCV_Lab_01892.JPG",
+    "train/Tomato_Tomato_mosaic_virus/c3ddea5d-2076-46cf-8769-0d200185c259___PSU_CG_2348.JPG",
+    "train/Tomato_healthy/34c81c57-e1fa-49dd-a49d-34fe8b2385fe___GH_HL_Leaf_466.1.JPG",
+    "train/Tomato_healthy/505465db-407b-4e0a-8110-7479dad5261c___GH_HL_Leaf_389.JPG",
+    "train/Tomato_healthy/883b7c13-7aef-4ae9-bd70-065a16226e9d___GH_HL_Leaf_170.1.JPG",
+    "train/Tomato_healthy/9bda0790-8cb2-4dce-8b8a-debdbd08a67d___GH_HL_Leaf_388.JPG",
+    "train/Tomato_healthy/a5de43e7-fc2f-4a14-a8e6-c0f2f94c84f1___GH_HL_Leaf_434.JPG",
+    "train/Tomato_healthy/e2085395-2d3c-4698-ad7f-da9fdc73c4d1___GH_HL_Leaf_254.JPG",
+    "train/Tomato_healthy/e6fdaad9-b536-46c3-a819-faf414cfbf47___GH_HL_Leaf_500.2.JPG"
+  ],
+  "v1_groups_crossing_v2_subsets": 241,
+  "crossing_groups": {
+    "g04113": [
+      "train",
+      "val"
+    ],
+    "g03764": [
+      "heldout",
+      "train"
+    ],
+    "g04091": [
+      "train",
+      "val"
+    ],
+    "g03739": [
+      "train",
+      "val"
+    ],
+    "g03841": [
+      "train",
+      "val"
+    ],
+    "g04251": [
+      "train",
+      "val"
+    ],
+    "g05294": [
+      "train",
+      "val"
+    ],
+    "g05290": [
+      "heldout",
+      "train"
+    ],
+    "g05274": [
+      "heldout",
+      "train"
+    ],
+    "g05332": [
+      "train",
+      "val"
+    ],
+    "g05259": [
+      "train",
+      "val"
+    ],
+    "g05387": [
+      "heldout",
+      "train"
+    ],
+    "g05272": [
+      "train",
+      "val"
+    ],
+    "g05256": [
+      "train",
+      "val"
+    ],
+    "g05441": [
+      "heldout",
+      "train"
+    ],
+    "g05363": [
+      "train",
+      "val"
+    ],
+    "g05246": [
+      "train",
+      "val"
+    ],
+    "g05262": [
+      "train",
+      "val"
+    ],
+    "g05286": [
+      "train",
+      "val"
+    ],
+    "g05463": [
+      "heldout",
+      "train"
+    ],
+    "g05344": [
+      "heldout",
+      "train"
+    ],
+    "g05275": [
+      "train",
+      "val"
+    ],
+    "g05252": [
+      "train",
+      "val"
+    ],
+    "g05311": [
+      "heldout",
+      "train"
+    ],
+    "g05580": [
+      "heldout",
+      "train"
+    ],
+    "g07325": [
+      "heldout",
+      "train"
+    ],
+    "g07472": [
+      "heldout",
+      "train"
+    ],
+    "g07157": [
+      "heldout",
+      "train"
+    ],
+    "g07379": [
+      "heldout",
+      "train"
+    ],
+    "g07609": [
+      "train",
+      "val"
+    ],
+    "g07183": [
+      "heldout",
+      "train"
+    ],
+    "g07489": [
+      "heldout",
+      "train"
+    ],
+    "g07356": [
+      "train",
+      "val"
+    ],
+    "g07226": [
+      "train",
+      "val"
+    ],
+    "g07112": [
+      "heldout",
+      "train"
+    ],
+    "g07329": [
+      "heldout",
+      "train",
+      "val"
+    ],
+    "g07110": [
+      "heldout",
+      "train"
+    ],
+    "g07345": [
+      "train",
+      "val"
+    ],
+    "g07705": [
+      "heldout",
+      "train"
+    ],
+    "g07569": [
+      "heldout",
+      "train"
+    ],
+    "g07218": [
+      "train",
+      "val"
+    ],
+    "g07225": [
+      "train",
+      "val"
+    ],
+    "g07637": [
+      "train",
+      "val"
+    ],
+    "g07485": [
+      "train",
+      "val"
+    ],
+    "g07229": [
+      "heldout",
+      "train"
+    ],
+    "g07435": [
+      "train",
+      "val"
+    ],
+    "g07363": [
+      "heldout",
+      "train"
+    ],
+    "g07274": [
+      "train",
+      "val"
+    ],
+    "g07544": [
+      "heldout",
+      "train"
+    ],
+    "g06872": [
+      "heldout",
+      "train"
+    ],
+    "g06812": [
+      "train",
+      "val"
+    ],
+    "g06904": [
+      "heldout",
+      "train"
+    ],
+    "g06572": [
+      "heldout",
+      "train"
+    ],
+    "g06858": [
+      "train",
+      "val"
+    ],
+    "g06670": [
+      "heldout",
+      "train"
+    ],
+    "g06600": [
+      "heldout",
+      "train"
+    ],
+    "g06741": [
+      "train",
+      "val"
+    ],
+    "g06821": [
+      "heldout",
+      "train"
+    ],
+    "g06693": [
+      "heldout",
+      "train"
+    ],
+    "g06654": [
+      "heldout",
+      "train"
+    ],
+    "g06788": [
+      "heldout",
+      "train"
+    ],
+    "g06673": [
+      "train",
+      "val"
+    ],
+    "g06779": [
+      "train",
+      "val"
+    ],
+    "g06861": [
+      "heldout",
+      "train"
+    ],
+    "g06994": [
+      "heldout",
+      "train"
+    ],
+    "g06856": [
+      "heldout",
+      "train"
+    ],
+    "g06833": [
+      "heldout",
+      "train"
+    ],
+    "g06731": [
+      "train",
+      "val"
+    ],
+    "g06603": [
+      "train",
+      "val"
+    ],
+    "g07069": [
+      "train",
+      "val"
+    ],
+    "g06793": [
+      "train",
+      "val"
+    ],
+    "g07021": [
+      "heldout",
+      "train"
+    ],
+    "g06984": [
+      "heldout",
+      "train"
+    ],
+    "g06880": [
+      "train",
+      "val"
+    ],
+    "g06583": [
+      "train",
+      "val"
+    ],
+    "g07020": [
+      "heldout",
+      "train"
+    ],
+    "g06771": [
+      "train",
+      "val"
+    ],
+    "g06937": [
+      "heldout",
+      "train"
+    ],
+    "g06688": [
+      "train",
+      "val"
+    ],
+    "g06988": [
+      "heldout",
+      "train"
+    ],
+    "g07011": [
+      "train",
+      "val"
+    ],
+    "g06963": [
+      "heldout",
+      "train"
+    ],
+    "g06784": [
+      "heldout",
+      "train"
+    ],
+    "g07063": [
+      "train",
+      "val"
+    ],
+    "g06813": [
+      "heldout",
+      "train"
+    ],
+    "g06747": [
+      "train",
+      "val"
+    ],
+    "g06836": [
+      "train",
+      "val"
+    ],
+    "g06578": [
+      "train",
+      "val"
+    ],
+    "g06581": [
+      "heldout",
+      "train"
+    ],
+    "g06683": [
+      "heldout",
+      "train"
+    ],
+    "g06682": [
+      "train",
+      "val"
+    ],
+    "g06759": [
+      "heldout",
+      "train"
+    ],
+    "g06957": [
+      "heldout",
+      "train"
+    ],
+    "g06690": [
+      "heldout",
+      "train"
+    ],
+    "g06968": [
+      "heldout",
+      "train"
+    ],
+    "g06862": [
+      "heldout",
+      "train"
+    ],
+    "g06830": [
+      "train",
+      "val"
+    ],
+    "g06843": [
+      "heldout",
+      "train"
+    ],
+    "g06753": [
+      "heldout",
+      "train"
+    ],
+    "g06708": [
+      "train",
+      "val"
+    ],
+    "g06661": [
+      "heldout",
+      "train"
+    ],
+    "g06768": [
+      "train",
+      "val"
+    ],
+    "g06656": [
+      "train",
+      "val"
+    ],
+    "g06829": [
+      "heldout",
+      "train"
+    ],
+    "g07057": [
+      "train",
+      "val"
+    ],
+    "g06588": [
+      "heldout",
+      "train"
+    ],
+    "g06700": [
+      "train",
+      "val"
+    ],
+    "g06773": [
+      "heldout",
+      "train"
+    ],
+    "g07073": [
+      "heldout",
+      "train"
+    ],
+    "g06855": [
+      "train",
+      "val"
+    ],
+    "g06590": [
+      "train",
+      "val"
+    ],
+    "g07037": [
+      "train",
+      "val"
+    ],
+    "g06764": [
+      "train",
+      "val"
+    ],
+    "g06765": [
+      "heldout",
+      "train",
+      "val"
+    ],
+    "g06671": [
+      "heldout",
+      "train"
+    ],
+    "g06740": [
+      "train",
+      "val"
+    ],
+    "g06919": [
+      "train",
+      "val"
+    ],
+    "g06881": [
+      "heldout",
+      "train"
+    ],
+    "g06979": [
+      "heldout",
+      "train"
+    ],
+    "g06717": [
+      "train",
+      "val"
+    ],
+    "g06651": [
+      "train",
+      "val"
+    ],
+    "g06752": [
+      "heldout",
+      "train"
+    ],
+    "g06707": [
+      "train",
+      "val"
+    ],
+    "g06869": [
+      "train",
+      "val"
+    ],
+    "g06750": [
+      "train",
+      "val"
+    ],
+    "g06758": [
+      "heldout",
+      "train"
+    ],
+    "g06807": [
+      "train",
+      "val"
+    ],
+    "g06672": [
+      "train",
+      "val"
+    ],
+    "g07010": [
+      "train",
+      "val"
+    ],
+    "g06575": [
+      "heldout",
+      "train"
+    ],
+    "g06607": [
+      "heldout",
+      "train"
+    ],
+    "g06722": [
+      "heldout",
+      "train"
+    ],
+    "g06727": [
+      "heldout",
+      "train"
+    ],
+    "g06699": [
+      "heldout",
+      "train"
+    ],
+    "g06677": [
+      "heldout",
+      "train"
+    ],
+    "g06899": [
+      "train",
+      "val"
+    ],
+    "g06604": [
+      "train",
+      "val"
+    ],
+    "g06916": [
+      "heldout",
+      "train"
+    ],
+    "g06681": [
+      "heldout",
+      "train"
+    ],
+    "g06777": [
+      "train",
+      "val"
+    ],
+    "g06930": [
+      "heldout",
+      "train"
+    ],
+    "g06939": [
+      "train",
+      "val"
+    ],
+    "g07048": [
+      "train",
+      "val"
+    ],
+    "g07023": [
+      "heldout",
+      "train"
+    ],
+    "g06667": [
+      "heldout",
+      "train"
+    ],
+    "g06762": [
+      "heldout",
+      "train"
+    ],
+    "g06932": [
+      "train",
+      "val"
+    ],
+    "g06562": [
+      "heldout",
+      "train"
+    ],
+    "g06837": [
+      "train",
+      "val"
+    ],
+    "g06650": [
+      "train",
+      "val"
+    ],
+    "g06896": [
+      "train",
+      "val"
+    ],
+    "g06982": [
+      "train",
+      "val"
+    ],
+    "g06816": [
+      "train",
+      "val"
+    ],
+    "g07047": [
+      "heldout",
+      "train"
+    ],
+    "g06887": [
+      "heldout",
+      "train"
+    ],
+    "g06951": [
+      "heldout",
+      "train"
+    ],
+    "g06610": [
+      "heldout",
+      "train"
+    ],
+    "g06613": [
+      "heldout",
+      "train"
+    ],
+    "g06564": [
+      "heldout",
+      "train"
+    ],
+    "g06851": [
+      "train",
+      "val"
+    ],
+    "g06599": [
+      "heldout",
+      "train"
+    ],
+    "g06956": [
+      "train",
+      "val"
+    ],
+    "g06666": [
+      "train",
+      "val"
+    ],
+    "g06641": [
+      "heldout",
+      "train"
+    ],
+    "g06701": [
+      "heldout",
+      "train"
+    ],
+    "g06609": [
+      "train",
+      "val"
+    ],
+    "g06889": [
+      "heldout",
+      "train"
+    ],
+    "g06921": [
+      "train",
+      "val"
+    ],
+    "g06622": [
+      "train",
+      "val"
+    ],
+    "g06853": [
+      "heldout",
+      "train"
+    ],
+    "g06635": [
+      "heldout",
+      "train"
+    ],
+    "g06716": [
+      "train",
+      "val"
+    ],
+    "g06795": [
+      "train",
+      "val"
+    ],
+    "g06726": [
+      "train",
+      "val"
+    ],
+    "g06732": [
+      "train",
+      "val"
+    ],
+    "g06684": [
+      "train",
+      "val"
+    ],
+    "g06990": [
+      "train",
+      "val"
+    ],
+    "g06592": [
+      "heldout",
+      "train"
+    ],
+    "g06986": [
+      "train",
+      "val"
+    ],
+    "g06629": [
+      "train",
+      "val"
+    ],
+    "g06630": [
+      "train",
+      "val"
+    ],
+    "g06569": [
+      "train",
+      "val"
+    ],
+    "g06571": [
+      "train",
+      "val"
+    ],
+    "g06785": [
+      "train",
+      "val"
+    ],
+    "g06910": [
+      "heldout",
+      "train"
+    ],
+    "g06961": [
+      "train",
+      "val"
+    ],
+    "g07012": [
+      "heldout",
+      "train"
+    ],
+    "g06584": [
+      "heldout",
+      "train",
+      "val"
+    ],
+    "g07098": [
+      "train",
+      "val"
+    ],
+    "g06886": [
+      "train",
+      "val"
+    ],
+    "g06873": [
+      "train",
+      "val"
+    ],
+    "g06566": [
+      "heldout",
+      "train"
+    ],
+    "g06616": [
+      "train",
+      "val"
+    ],
+    "g06806": [
+      "heldout",
+      "train"
+    ],
+    "g06755": [
+      "train",
+      "val"
+    ],
+    "g07000": [
+      "heldout",
+      "train"
+    ],
+    "g06845": [
+      "heldout",
+      "train"
+    ],
+    "g25830": [
+      "train",
+      "val"
+    ],
+    "g26669": [
+      "train",
+      "val"
+    ],
+    "g26627": [
+      "train",
+      "val"
+    ],
+    "g26517": [
+      "train",
+      "val"
+    ],
+    "g26468": [
+      "heldout",
+      "train",
+      "val"
+    ],
+    "g33085": [
+      "heldout",
+      "train"
+    ],
+    "g32210": [
+      "heldout",
+      "train"
+    ],
+    "g32850": [
+      "heldout",
+      "train"
+    ],
+    "g32673": [
+      "train",
+      "val"
+    ],
+    "g32286": [
+      "train",
+      "val"
+    ],
+    "g32745": [
+      "train",
+      "val"
+    ],
+    "g32495": [
+      "train",
+      "val"
+    ],
+    "g32516": [
+      "train",
+      "val"
+    ],
+    "g32427": [
+      "train",
+      "val"
+    ],
+    "g32163": [
+      "heldout",
+      "train"
+    ],
+    "g32617": [
+      "train",
+      "val"
+    ],
+    "g33163": [
+      "heldout",
+      "train"
+    ],
+    "g32537": [
+      "train",
+      "val"
+    ],
+    "g32270": [
+      "heldout",
+      "train"
+    ],
+    "g32734": [
+      "heldout",
+      "train"
+    ],
+    "g32761": [
+      "heldout",
+      "train"
+    ],
+    "g32268": [
+      "heldout",
+      "train"
+    ],
+    "g32826": [
+      "train",
+      "val"
+    ],
+    "g32648": [
+      "train",
+      "val"
+    ],
+    "g33310": [
+      "heldout",
+      "train"
+    ],
+    "g05322": [
+      "heldout",
+      "val"
+    ],
+    "g05324": [
+      "heldout",
+      "val"
+    ],
+    "g05347": [
+      "heldout",
+      "val"
+    ],
+    "g07120": [
+      "heldout",
+      "val"
+    ],
+    "g06606": [
+      "heldout",
+      "val"
+    ],
+    "g06895": [
+      "heldout",
+      "val"
+    ],
+    "g06958": [
+      "heldout",
+      "val"
+    ],
+    "g07028": [
+      "heldout",
+      "val"
+    ],
+    "g06675": [
+      "heldout",
+      "val"
+    ],
+    "g06643": [
+      "heldout",
+      "val"
+    ],
+    "g06901": [
+      "heldout",
+      "val"
+    ],
+    "g06879": [
+      "heldout",
+      "val"
+    ],
+    "g06714": [
+      "heldout",
+      "val"
+    ],
+    "g06627": [
+      "heldout",
+      "val"
+    ],
+    "g06653": [
+      "heldout",
+      "val"
+    ],
+    "g06947": [
+      "heldout",
+      "val"
+    ],
+    "g06639": [
+      "heldout",
+      "val"
+    ],
+    "g06827": [
+      "heldout",
+      "val"
+    ],
+    "g06952": [
+      "heldout",
+      "val"
+    ]
+  },
+  "known_duplicate_keys_crossing_v2_subsets": {
+    "sha256_file": 0,
+    "sha256_rgb": 0,
+    "filename_candidate": 241
+  }
+}

@@ -1,0 +1,603 @@
+% E1 slides: comparing CNN architectures trained from scratch
+% Build: xelatex e1_slides.tex  (pdflatex also works)
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{deepblue}{RGB}{0,51,128}
+\setbeamercolor{structure}{fg=deepblue}
+\setbeamercolor{palette primary}{bg=deepblue,fg=white}
+\setbeamercolor{palette secondary}{bg=deepblue!85!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=deepblue!70!black,fg=white}
+\setbeamercolor{title}{bg=deepblue,fg=white}
+\setbeamercolor{frametitle}{bg=deepblue,fg=white}
+\setbeamercolor{block title}{bg=deepblue,fg=white}
+\setbeamercolor{block body}{bg=deepblue!6}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\graphicspath{{figures/}}
+
+\definecolor{hl}{RGB}{204,0,51}
+\newcommand{\best}[1]{\textbf{\textcolor{structure}{#1}}}
+\newcommand{\smallnote}[1]{{\footnotesize\textcolor{gray}{#1}}}
+\newcommand{\ra}{$\rightarrow$}
+\renewcommand{\arraystretch}{1.15}
+
+\title[E1: CNNs Trained from Scratch]{E1: Comparing CNN Architectures Trained from Scratch\\for Plant Leaf Disease Classification}
+\subtitle{Preprocessing $\cdot$ Training $\cdot$ Hyperparameter Random Search $\cdot$ Evaluation}
+\author[Wei-Ping Chang]{Wei-Ping Chang}
+\institute[Deep Learning]{Deep Learning Final Project}
+\date{December 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ===============================================================
+\section{Motivation}
+
+\begin{frame}{Research Questions and Scope of E1}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Research questions}
+        \begin{itemize}
+          \item Under the same data, preprocessing and training budget, how do three CNNs \textbf{trained from scratch} differ in accuracy and cost?
+          \item How much better are CNNs than an MLP on flattened pixels?
+          \item Which hyperparameters does each architecture prefer?
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \small
+      \begin{tabular}{lll}
+        \toprule
+        ID & Architecture & Role \\
+        \midrule
+        Baseline & MLP & No convolutions \\
+        M1 & Custom CNN & Lightweight design \\
+        M2 & VGG-16 & Classic deep CNN \\
+        M3 & ResNet-34 & Residual CNN \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.8em}
+      \begin{alertblock}{Controlled conditions}
+        \small All models use \textbf{random initialization} and train all layers; they share the split, preprocessing, seed 42 and hyperparameter candidates.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===============================================================
+\section{Data and Preprocessing}
+
+\begin{frame}{Dataset and Split (split\_v1)}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item 38 plant / disease classes, single-label
+        \item \textbf{43,429} labeled images, approx.\ stratified 70/15/15 split with seed 42
+      \end{itemize}
+      \vspace{0.3em}
+      \centering\small
+      \begin{tabular}{lrl}
+        \toprule
+        Subset & Images & Purpose \\
+        \midrule
+        Train & 30,400 & Update weights \\
+        Validation & 6,521 & Model selection \\
+        Heldout & 6,508 & Final evaluation \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.5em}
+      \begin{block}{Preventing data leakage}
+        \small
+        Duplicates found by file and decoded-RGB SHA-256; images from the same source stay in one subset. Groups shared across subsets: 0.
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{Class imbalance}
+        \small
+        Largest: Orange Citrus Greening, 4,405 images\\
+        Smallest: Potato healthy, 121 images\\
+        Ratio of about \textbf{36$\times$}
+      \end{exampleblock}
+      \vspace{0.4em}
+      \small We therefore report both \textbf{Accuracy} and \textbf{Macro-F1} (equal weight for all 38 classes), so large classes cannot hide errors on small ones.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Preprocessing and Data Augmentation}
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.45cm,
+      box/.style={draw=structure, fill=structure!8, rounded corners=2pt,
+                  minimum height=0.85cm, align=center, font=\small},
+      aug/.style={box, draw=hl, fill=hl!8},
+      arr/.style={-{Stealth[length=2mm]}, thick, structure}]
+    \node[box] (rgb) {Convert\\to RGB};
+    \node[aug, right=of rgb] (aug) {Random flip / rotate\\\scriptsize(train only)};
+    \node[box, right=of aug] (resize) {Resize\\224$\times$224};
+    \node[box, right=of resize] (tensor) {CHW float32\\$\div$255};
+    \node[box, right=of tensor] (norm) {ImageNet\\normalization};
+    \draw[arr] (rgb) -- (aug);
+    \draw[arr] (aug) -- (resize);
+    \draw[arr] (resize) -- (tensor);
+    \draw[arr] (tensor) -- (norm);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Train-only augmentation}
+        \small
+        \begin{tabular}{lr}
+          Horizontal flip & 50\% \\
+          Vertical flip & 50\% \\
+          Rotation $-10^\circ$ to $+10^\circ$ & 30\% \\
+        \end{tabular}\\[0.3em]
+        After rotation, pad to keep the aspect ratio (fill with the ImageNet mean color)
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Normalization}
+        \small
+        $x' = (x/255 - \mu)/\sigma$\\[0.2em]
+        $\mu = (0.485, 0.456, 0.406)$\\
+        $\sigma = (0.229, 0.224, 0.225)$
+      \end{block}
+      \small Validation and heldout use deterministic preprocessing: no augmentation, no TTA.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===============================================================
+\section{Models and Training}
+
+\begin{frame}{Model Architectures}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering\small
+      \begin{tabular}{llr}
+        \toprule
+        Model & Main structure & Params \\
+        \midrule
+        MLP & Flatten \ra{} FC[128, 64] & 19.28M \\
+        \textbf{M1} & 5 Conv + GAP + FC & \best{0.99M} \\
+        M2 & VGG-16 (13 Conv + 3 FC) & 134.42M \\
+        M3 & ResNet-34 (16 BasicBlocks) & 21.30M \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.6em}
+      \raggedright\small
+      M2 and M3 are the standard torchvision models (\texttt{weights=None}) with 38 outputs.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{M1 Custom CNN (architecture C)}
+        \small
+        Conv 3$\times$3 + BN + ReLU, channels\\
+        $[32, 64, 128, 256, 256]$\\
+        MaxPool after the first three layers \ra{} global average pooling \ra{} Linear(256, 38)
+      \end{block}
+      \begin{exampleblock}{How C was chosen}
+        \small 7 candidates (depth, kernel size, pooling, width), each trained for 10 epochs; C had the highest validation accuracy.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Training Procedure}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}
+        \small
+        \item Fix seed 42 and randomly initialize the model
+        \item Each epoch: forward \ra{} cross-entropy \ra{} backward \ra{} optimizer step
+        \item Full validation pass: val loss, accuracy, macro-F1
+        \item Save \texttt{best.pt} whenever val accuracy improves
+        \item Always run \textbf{20 epochs} (no early stopping)
+        \item Evaluate on heldout only after the best trial of each model is chosen
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Loss}
+        \small
+        Cross-entropy with optional label smoothing $\varepsilon$:\\
+        $q_c = (1-\varepsilon)\,\mathbf{1}[c=y] + \varepsilon/38$\\
+        Validation and evaluation always use hard labels
+      \end{block}
+      \begin{block}{Selection criterion}
+        \small
+        Hyperparameters and checkpoints are chosen by \textbf{validation accuracy} only; heldout is never used for selection
+      \end{block}
+      \smallnote{RTX 3080 10 GB $\cdot$ PyTorch 2.11 $\cdot$ FP32}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===============================================================
+\section{Hyperparameter Random Search}
+
+\begin{frame}{Random Search Design}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \centering\small
+      \begin{tabular}{ll}
+        \toprule
+        Hyperparameter & Candidate values \\
+        \midrule
+        Batch size & 8, 16, 32 \\
+        Optimizer & Adam, AdamW, SGD \\
+        Learning rate & 1e-4, 3e-4; 1e-2 for SGD \\
+        Scheduler & Fixed, Cyclical, Exponential \\
+        Label smoothing & 0, 0.1 \\
+        Weight decay & 0, 1e-3, 1e-2 \\
+        \bottomrule
+      \end{tabular}\\[0.4em]
+      \footnotesize SGD momentum fixed at 0.9; every trial runs 20 epochs
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Search budget}
+        \small
+        324 combinations \ra{} \textbf{10 sampled} with seed 42\\
+        The \textbf{same 10 trials} are used for all three CNNs\\[0.3em]
+        10 trials $\times$ 3 models $\times$ 20 epochs\\
+        = \textbf{30 runs, 600 epochs, about 24.1 hours}
+      \end{block}
+      \begin{block}{Schedulers}
+        \footnotesize
+        \textbf{Cyclical}: triangular, $[\mathrm{LR}/3,\ 10\,\mathrm{LR}/3]$, one cycle every 4 epochs, updated per batch\\
+        \textbf{Exponential}: $\mathrm{lr}_t = \mathrm{lr}_0 \times 0.95^t$, updated per epoch
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Search Results: 10 Trials $\times$ 3 Models}
+  \begin{columns}[c]
+    \begin{column}{0.70\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{random_search_heatmap.png}
+    \end{column}
+    \begin{column}{0.28\textwidth}
+      \small
+      \begin{itemize}
+        \item Each cell: validation accuracy (\%) at the trial's best epoch; $\star$ marks each model's best
+        \item \textbf{M2 is most sensitive}: 83.65\% to 99.19\%
+        \item \textbf{M3 is most stable}: its worst trial still reaches 95.03\%
+        \item T10 (SGD) is the worst trial for all three models
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Best Hyperparameters per Model}
+  \centering\small
+  \begin{tabular}{lcccccccc}
+    \toprule
+    Model & Trial & Batch & Optimizer & LR & Scheduler & LS & WD & Val acc. \\
+    \midrule
+    M1 Custom CNN & 08 & 32 & AdamW & 3e-4 & Cyclical & 0.1 & 0 & 99.43\% \\
+    M2 VGG-16 & 07 & 8 & AdamW & 1e-4 & Exponential & 0.1 & 1e-3 & 99.19\% \\
+    M3 ResNet-34 & 08 & 32 & AdamW & 3e-4 & Cyclical & 0.1 & 0 & \best{99.49\%} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4em}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Val acc. over 10 trials & Min & Mean & Median & Max \\
+    \midrule
+    M1 & 91.32\% & 98.00\% & 99.08\% & 99.43\% \\
+    M2 & 83.65\% & 94.35\% & 96.96\% & 99.19\% \\
+    M3 & 95.03\% & \best{98.50\%} & 99.13\% & 99.49\% \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3em}
+  \begin{alertblock}{Observations}
+    \small All three best settings use an \textbf{Adam-type optimizer + label smoothing 0.1}. M1 and M3 pick the same trial (T08), while M2 prefers a small batch with exponential decay (M2 reaches only 96.33\% on T08). T08 has weight decay 0, where AdamW is identical to Adam.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{How Far the Search Results Can Be Interpreted}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{What the search supports}
+        \small
+        \begin{itemize}
+          \item A fair comparison: every architecture gets the \textbf{same 10 candidates} and the same budget
+          \item A tuned configuration for each model, selected on validation only
+          \item M2 varies the most across the 10 trials; M3 varies the least
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{What it cannot show}
+        \small
+        \begin{itemize}
+          \item \textbf{The effect of a single hyperparameter}: 10 of 324 combinations, and several factors change together
+          \item \textbf{Cyclical vs.\ higher LR}: T08's cyclical LR peaks at $10/3 \times$ 3e-4 $=$ 1e-3, the highest LR in the search
+          \item \textbf{SGD in general}: only one SGD trial (T10)
+          \item \textbf{A ranking among the top trials}: the top 4 trials of M1 and of M3 are within 0.32 pp ($\approx$ 21 val images), with one seed
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Learning Curves of the Best Trials}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{best_learning_curves.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Dots: checkpoints chosen by validation accuracy
+        \item M1 converges fastest: 96.27\% by epoch 5
+        \item M1 and M3 use Cyclical LR and oscillate; M2 (exponential decay) is smoother
+        \item M1 and M3 peak at epochs 16 and 20, where the cyclical LR is at its lowest point
+        \item M1 and M2 peak before epoch 20, so keeping the best checkpoint matters
+      \end{itemize}
+      \smallnote{Training loss includes label smoothing, so it stays above the validation loss.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Computational Cost (best trial, 20 epochs)}
+  \centering
+  \includegraphics[width=0.85\linewidth]{cnn_resource_comparison.png}
+
+  \vspace{0.4em}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    & M1 & M2 & M3 \\
+    \midrule
+    Training time & \best{21.5 min} & 97.4 min & 34.1 min \\
+    Peak GPU memory & \best{327 MiB} & 2,658 MiB & 1,291 MiB \\
+    \bottomrule
+  \end{tabular}
+  \quad
+  \begin{minipage}{0.36\linewidth}
+    \footnotesize M1 has 1/136 of M2's parameters and needs about 22\% of its training time. Costs also reflect the different batch sizes.
+  \end{minipage}
+\end{frame}
+
+% ===============================================================
+\section{Evaluation}
+
+\begin{frame}{Final Heldout Evaluation (6,508 images)}
+  \centering
+  \small
+  \begin{tabular}{lcccrr}
+    \toprule
+    Model & Trial / epoch & Heldout acc. & Macro-F1 & Correct & Errors \\
+    \midrule
+    MLP baseline & -- / 20 & 78.06\% & 0.7093 & 5,080 & 1,428 \\
+    \textbf{M1 Custom CNN} & 08 / 16 & \best{99.54\%} & \best{0.9938} & 6,478 & \best{30} \\
+    M2 VGG-16 & 07 / 17 & 99.17\% & 0.9880 & 6,454 & 54 \\
+    M3 ResNet-34 & 08 / 20 & 99.51\% & 0.9934 & 6,476 & 32 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{CNN vs MLP}
+        \small With 1/19.5 of the parameters, M1 is \textbf{21.5 percentage points} more accurate. The MLP used its own fixed setting, not the 10-trial search
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{M1 vs M3}
+        \small Only \textbf{2 images} apart. Exact McNemar test: M1 vs M3 $p = 0.87$ (no difference); both beat M2 ($p = 0.002$, $0.010$)
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \smallnote{Supplementary: an equal-weight soft vote of the three CNNs reaches 99.74\% (17 errors), computed afterwards from the saved probabilities.}
+\end{frame}
+
+\begin{frame}{Confusion Matrices: M1 vs MLP}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{cm_M1.png}\\
+      \small M1 Custom CNN
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{cm_MLP.png}\\
+      \small MLP baseline
+    \end{column}
+    \begin{column}{0.19\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item Normalized by true class
+        \item M1 is almost entirely diagonal
+        \item The MLP confuses many tomato, grape and corn classes
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Error Analysis: Most Frequent Confusions}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \centering\small
+      \begin{tabular}{l>{\raggedright\arraybackslash}p{0.78\linewidth}}
+        \toprule
+        Model & Main confusions (true \ra{} predicted, n) \\
+        \midrule
+        M1 & Corn gray leaf spot $\leftrightarrow$ northern leaf blight (4 / 4); tomato early \ra{} late blight (3) \\
+        M2 & Northern leaf blight \ra{} gray leaf spot (6); tomato early \ra{} late blight (5) \\
+        M3 & Corn gray leaf spot \ra{} northern leaf blight (8) \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \centering\small
+      \begin{tabular}{lr}
+        \toprule
+        Condition & Images \\
+        \midrule
+        Wrong in $\geq$ 2 models & 69 \\
+        Wrong in all 3 CNNs & 7 \\
+        Correct in all 4 models & 5,058 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3em}
+  \begin{alertblock}{Two hard-to-separate disease pairs}
+    \small
+    \textbf{Corn}: gray leaf spot vs northern leaf blight (both form long, narrow lesions)\\
+    \textbf{Tomato}: early blight vs late blight (both show large brown areas)\\
+    The 7 images all three CNNs get wrong receive the same wrong class from every CNN: they are shared hard cases.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Grad-CAM: A Shared Misclassification}
+  \centering
+  \includegraphics[height=0.66\textheight]{case-01.png}
+
+  \footnotesize True class: corn gray leaf spot; all four models predict northern leaf blight. Top row: heatmaps for the predicted (wrong) class; bottom row: for the true class.\\
+  In this case, the CNNs attend to lesions on the leaf, while the MLP responds mostly to image borders. This is a qualitative example, not a measured result.
+\end{frame}
+
+% ===============================================================
+\section{Conclusion}
+
+\begin{frame}{Conclusions and Limitations}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Conclusions}
+        \footnotesize
+        \begin{itemize}
+          \item CNNs far outperform the MLP (99.5\% vs 78.1\%)
+          \item \textbf{M1} and \textbf{M3} reach about the same heldout accuracy (99.54\% vs 99.51\%), but M1 needs 1/21 of the parameters and 63\% of the training time
+          \item \textbf{M3} varied the least across the 10 trials
+          \item \textbf{M2} is the largest, slowest and varied the most
+          \item Common to all best settings: Adam-type optimizer + label smoothing 0.1
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Limitations}
+        \footnotesize
+        \begin{itemize}
+          \item One split and one seed: no confidence intervals
+          \item Only 10 trials, narrow LR range: the effect of each hyperparameter cannot be isolated
+          \item The MLP was not tuned with the same search
+          \item Fixed 20 epochs: M3 may not have fully converged
+          \item Single data source: no test on field images
+        \end{itemize}
+      \end{alertblock}
+      \begin{exampleblock}{Next step}
+        \footnotesize Log-uniform LR search with AdamW and cosine decay, then repeat the best settings with 3 seeds
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \Huge\textcolor{structure}{Thank you}\\[1em]
+  \large Q \& A
+\end{frame}
+
+% ===============================================================
+\appendix
+\section*{Backup}
+
+\begin{frame}{Backup: MLP Baseline Setup}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering\small
+      \begin{tabular}{lrr}
+        \toprule
+        Hidden layers & Val acc. & Macro-F1 \\
+        \midrule
+        $[64]$ & 64.91\% & 0.5433 \\
+        $[128]$ & 67.61\% & 0.5799 \\
+        $[64, 32]$ & 67.43\% & 0.5760 \\
+        \best{$[128, 64]$} & \best{73.92\%} & \best{0.6647} \\
+        \bottomrule
+      \end{tabular}\\[0.3em]
+      \footnotesize Width search, 10 epochs each
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Final MLP training}
+        \small
+        $[128, 64]$, ReLU, 19.28M parameters\\
+        AdamW, LR 1e-4 (fixed), batch 32, weight decay 1e-2, no label smoothing, 20 epochs\\[0.3em]
+        Val acc.\ 77.55\%, heldout 78.06\%
+      \end{block}
+      \small The MLP only serves as a reference point for convolution; it was not tuned with the 10-trial search.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: M1 Architecture Search (10 epochs, LR 3e-4)}
+  \centering\small
+  \begin{tabular}{llrr}
+    \toprule
+    Variant & Change from A & Val acc. & Macro-F1 \\
+    \midrule
+    A & 4 conv layers $[32, 64, 128, 256]$ & 96.21\% & 0.9470 \\
+    B & 3 conv layers & 91.81\% & 0.8913 \\
+    \best{C} & \best{5 conv layers, extra 256-channel layer} & \best{96.90\%} & \best{0.9566} \\
+    D & First kernel 5$\times$5 & 95.66\% & 0.9376 \\
+    E & AvgPool instead of MaxPool & 95.66\% & 0.9303 \\
+    F & No first MaxPool & 94.54\% & 0.9167 \\
+    G & Half the channels & 93.31\% & 0.9049 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \small A second round on A and C (LR 1e-4 / 3e-4 $\times$ label smoothing 0 / 0.1) kept C: 98.14\% with LR 3e-4 and smoothing 0.1.
+\end{frame}
+
+\begin{frame}{Backup: Cyclical LR in Trial 08}
+  \centering
+  \begin{tikzpicture}[x=0.55cm, y=1.9cm]
+    \draw[->] (0,0) -- (21,0) node[right] {\small epoch};
+    \draw[->] (0,0) -- (0,1.25) node[above] {\small LR};
+    \foreach \x in {0,4,8,12,16,20} \draw (\x,0) -- (\x,-0.05) node[below] {\footnotesize \x};
+    \draw[dashed, gray] (0,1) -- (20,1);
+    \draw[dashed, gray] (0,0.1) -- (20,0.1);
+    \node[left] at (0,1) {\footnotesize 1e-3};
+    \node[left] at (0,0.1) {\footnotesize 1e-4};
+    \draw[very thick, structure]
+      (0,0.1) -- (2,1) -- (4,0.1) -- (6,1) -- (8,0.1) -- (10,1) -- (12,0.1)
+      -- (14,1) -- (16,0.1) -- (18,1) -- (20,0.1);
+    \fill[hl] (16,0.1) circle (3pt) node[above left=2pt, font=\footnotesize] {M1 best};
+    \fill[hl] (20,0.1) circle (3pt) node[above right=2pt, font=\footnotesize] {M3 best};
+  \end{tikzpicture}
+
+  \vspace{0.5em}
+  \small Triangular cycle from LR/3 $=$ 1e-4 to $10\,$LR$/3 =$ 1e-3, 4 epochs per cycle, updated every batch.\\
+  Both best checkpoints fall at the bottom of a cycle; the dips in M3's curve fall near the peaks.
+\end{frame}
+
+\end{document}
