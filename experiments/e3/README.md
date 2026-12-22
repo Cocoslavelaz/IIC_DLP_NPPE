@@ -73,3 +73,5 @@ python -m experiments.e3.report_results --run-dir runs/e3-m5-v2-random-search-s4
 ```
 
 正式 heldout 評估可由 `python -m experiments.e3.evaluate_heldout --model M4 --device cuda` 或 `--model M6` 重現。已完成的評估與逐張預測路徑見 [M4 heldout 結果](m4_heldout_results.md) 和 [M6 heldout 結果](m6_heldout_results.md)。
+
+M4、M5、M6 的 Kaggle 外部評分見 [跨實驗 Kaggle 提交結果](../kaggle_results.md)。

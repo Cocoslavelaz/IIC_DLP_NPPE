@@ -1,6 +1,6 @@
 # E1 實驗完整報告：從隨機初始化比較植物葉片病害分類架構
 
-張緯平｜Deep Learning 期末專題｜資料截至 2026 年 12 月 20 日
+張緯平｜Deep Learning 期末專題｜資料截至 2026 年 12 月 22 日
 
 ## 摘要
 
@@ -10,7 +10,7 @@
 
 M1 的 heldout accuracy 為 **99.54%**、macro-F1 為 **0.9938**，參數量僅 988,998，為三種 CNN 中表現最佳且最節省資源的單一模型。M3 的 validation accuracy 最高（99.49%），heldout accuracy 99.51%，與 M1 僅差兩張影像。M2 達到 99.17% heldout accuracy，但計算與參數成本較高。MLP 的 heldout accuracy 為 78.06%，macro-F1 0.7093。三個 CNN 的等權重 Soft Voting 在報告整理時以既有 heldout 機率重新計算，得到 99.74% accuracy 與 0.9963 macro-F1，反映三個模型有部分互補的錯誤。
 
-進一步使用 Grad-CAM 和 Occlusion Sensitivity 觀察共同誤判案例，分析最常見的玉米灰葉斑病與北方葉枯病、番茄早疫病與晚疫病混淆。Kaggle 的無標籤 test 與內部 heldout 屬不同評估資料，競賽首次回報約 0.58 的分數，發現類別排序差異可能導致提交編號不一致，已產生重新映射的候選 CSV。目前仍需競賽官方類別對照表或新版提交分數確認。
+進一步使用 Grad-CAM 和 Occlusion Sensitivity 觀察共同誤判案例，分析最常見的玉米灰葉斑病與北方葉枯病、番茄早疫病與晚疫病混淆。Kaggle 的無標籤 test 與內部 heldout 屬不同評估資料，競賽首次回報約 0.58 的分數，排查發現類別排序差異可能導致提交編號不一致。修正後最新提交截圖顯示 M1 的 Public/Private Score 皆為 0.9961，M2 為 0.9904/0.9924，M3 為 0.9957/0.9963，與編號問題的解釋一致。
 
 **關鍵詞**　植物病害分類、CNN、VGG-16、ResNet-34、MLP、Random Search、Grad-CAM、Soft Voting
 
@@ -601,7 +601,16 @@ Kaggle Soft Voting 與單模型的預測差異張數為 M1 31、M2 84、M3 25，
 
 依實際四份 test CSV 計算，兩種 label 編碼維持同一數字的比例為 M1 57.77%、M2 57.73%、M3 57.72%、ensemble 57.78%（6,284/10,876）；ensemble 中 4,592 筆會改變數字 Label。這與回報 0.58 接近，提供強烈的 label mapping 問題線索。此比例是映射前後的數值 Label 一致率，競賽的真實 accuracy 仍由 Kaggle 決定。
 
-已保留原始提交，依同一類別名稱轉換出四份使用 ImageFolder 排序的候選提交，沒有重新訓練、改變模型辨識結果或以 test 資料挑選模型。完整映射見 [label_mapping.csv](../../runs/e1-kaggle-20261219T123315933762Z/case_sensitive_mapping/label_mapping.csv)。目前缺乏官方競賽 mapping 與重新提交的分數，因此不能宣稱問題已確認解決。簡報如引用 Kaggle 分數，應將內部 heldout 和外部分數清楚標示，並待正式回報補入。
+已保留原始提交，依同一類別名稱轉換出四份使用 ImageFolder 排序的候選提交，沒有重新訓練、改變模型辨識結果或以 test 資料挑選模型。完整映射見 [label_mapping.csv](../../runs/e1-kaggle-20261219T123315933762Z/case_sensitive_mapping/label_mapping.csv)。2026 年 12 月 22 日提供的 Kaggle 截圖已顯示以下 E1 提交分數。
+
+| 模型 | Public Score | Private Score |
+| --- | ---: | ---: |
+| M1 Custom CNN | 0.9961 | 0.9961 |
+| M2 VGG-16 | 0.9904 | 0.9924 |
+| M3 ResNet-34 | 0.9957 | 0.9963 |
+| M1+M2+M3 Soft Voting | 待提供 | 待提供 |
+
+高分支持類別映射差異為首次低分的原因。競賽官方類別對照表尚未獨立取得。包含 M4、M5、M6 的完整外部評分與截圖見 [Kaggle 提交結果](../kaggle_results.md)。
 
 ## 12. 討論與研究結論
 
@@ -619,7 +628,7 @@ MLP 的 19.28M 參數取得 78.06% heldout accuracy，而 M1 只使用 0.99M 便
 
 ### 12.4 錯誤模式與 ensemble
 
-即使三個 CNN heldout accuracy 均超過 99%，不同病害的細節外觀仍可能造成難以區分的共同錯誤。Error Analysis 發現共 7 張 CNN 共同錯誤、69 張至少兩模型錯誤的案例。Soft Voting 減少部分互補錯誤，在事後同一 heldout 機率合併得到 99.74%，但增加推論成本；Kaggle 結果需依官方編號確認。
+即使三個 CNN heldout accuracy 均超過 99%，不同病害的細節外觀仍可能造成難以區分的共同錯誤。Error Analysis 發現共 7 張 CNN 共同錯誤、69 張至少兩模型錯誤的案例。Soft Voting 減少部分互補錯誤，在事後同一 heldout 機率合併得到 99.74%，但增加推論成本。Kaggle 最新提交已取得 M1、M2、M3 的外部分數，ensemble 分數待提供。
 
 ## 13. 研究限制與可延伸工作
 
@@ -629,7 +638,7 @@ MLP 的 19.28M 參數取得 78.06% heldout accuracy，而 M1 只使用 0.99M 便
 4. **訓練時間預算與模型成本**　相同 epochs、不同 batch size 代表 optimizer 更新次數不同，最佳設定的資源成本包含 batch size 與 scheduler 設定的影響。
 5. **解釋性方法**　Grad-CAM 和 Occlusion Sensitivity 是定性歸因，圖中的亮度不直接可比較，案例只涵蓋選定的少數影像，且缺乏病斑分割標註。
 6. **事後 ensemble 分析**　等權重設定未依 heldout 最佳化，然而其補充 heldout 數據是在正式分析後整理，適合描述性比較。如需宣稱獨立的 ensemble 泛化表現，應再取新的有標籤測試資料。
-7. **Kaggle label mapping**　競賽 mapping 尚待確認，未驗證修正候選的官方分數，須避免將內部高 accuracy 直接寫成 Kaggle 成績。
+7. **Kaggle label mapping**　最新 M1、M2、M3 提交分數支持修正後的類別映射，競賽官方對照表尚未獨立取得。內部 heldout 與 Kaggle test 分數須分別記錄，ensemble 的競賽分數待提供。
 
 可延伸研究包括在固定架構下控制 label smoothing 或 scheduler 的單因素實驗、加入多 seed 評估、以分組式 cross-validation 或外部資料檢驗泛化能力、病斑遮罩定位與背景消融，以及基於 validation 預測評估 Weighted Soft Voting。這些均是後續方向，本報告的正式數據未包含此類新訓練。
 

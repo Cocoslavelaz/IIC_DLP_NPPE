@@ -13,6 +13,8 @@
 
 完整評估與逐張預測的檔案位置見 [Heldout 正式評估結果](heldout_results.md)。
 
+Kaggle 的 Public / Private Score 另見 [跨實驗 Kaggle 提交結果](../kaggle_results.md)。
+
 ## 最新結果：20 個 epochs Random Search
 
 M1（架構 C）、M2 和 M3 共用固定 seed `42` 抽出的 10 組超參數，每組皆從隨機權重開始訓練 20 個 epochs，共 30 組、600 個 epochs。三者使用 RTX 3080、共用前處理及 `split_v1` 的 `train` 和 `val`。下表的 checkpoint 均依最高 Val accuracy 選取，macro-F1 取自同一輪。
